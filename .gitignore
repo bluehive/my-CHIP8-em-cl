@@ -1,0 +1,13 @@
+# Common Lisp compiled files
+*.fasl
+*.x86f
+*.lib
+*.o
+*.so
+
+# build artifacts
+build/
+*.exe
+
+# editor / OS
+.DS_Store

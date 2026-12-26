@@ -31,7 +31,7 @@ Common Lisp で CHIP-8 エミュレータを学ぶためのリポジトリです
 マイクロスタックマシンは CHIP-8 とは別の教材です。命令もメモリも共用しません。
 
 - 短い正本: [docs/stack-machine-仕様.md](docs/stack-machine-仕様.md)
-- 厚い説明: [docs/wiki/Home.md](docs/wiki/Home.md)（GitHub Wiki の鏡）
+- 厚い説明: [docs/wiki/Home.md](docs/wiki/Home.md)（docs/wiki/ ミラー）
 
 ## 起動
 

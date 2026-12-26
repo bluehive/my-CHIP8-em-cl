@@ -75,13 +75,24 @@
       (read-sequence buffer in)
       buffer)))
 
+(defun %print-help ()
+  "使い方を表示する。"
+  (format t "usage: chip8 [-h] [--steps STEPS] [--address ADDRESS] [--entry ENTRY] [--timer-every TIMER_EVERY] [rom]~%~%CHIP-8 学習用コアをヘッドレスで数サイクル回し、画面をテキストで出す。~%~%positional arguments:~%  rom                  ROM ファイル（.ch8 など）。省略すると組み込みの顔デモを使う~%~%options:~%  -h, --help           このヘルプを表示して終了する~%  --steps STEPS        実行する命令数（既定: デモなら 4、ROM なら 200）~%  --address ADDRESS    ROM を置くアドレス（既定: 0x200）~%  --entry ENTRY        実行開始 PC。省略時は配置アドレス。roms/face.ch8 は 0x205~%  --timer-every TIMER_EVERY~%                        何命令ごとにディレイ/サウンドを 1 減らすか（既定: 11）~%")
+  nil)
+
 (defun main (&optional (argv nil argv-supplied-p))
   "コマンドラインを解析して実行し、終了コード（0 または 2）を返す。"
   (let* ((argv (if argv-supplied-p argv (uiop:command-line-arguments)))
-         (options (handler-case (%parse-arguments argv)
-                    (error (e)
-                      (format *error-output* "chip8: ~A~%" e)
-                      (return-from main 2)))))
+         (help-p (or (member "-h" argv :test #'string=)
+                     (member "--help" argv :test #'string=)))
+         (options (unless help-p
+                    (handler-case (%parse-arguments argv)
+                      (error (e)
+                        (format *error-output* "chip8: ~A~%" e)
+                        (return-from main 2))))))
+    (when help-p
+      (%print-help)
+      (return-from main 0))
     (let ((rom         (getf options :rom))
           (steps       (getf options :steps))
           (address     (getf options :address))

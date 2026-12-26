@@ -25,3 +25,13 @@
 (deftest test-rom-file-matches-builtin
   (let ((path (merge-pathnames "roms/face.ch8" *root*)))
     (is-equalp (face-rom) (read-bytes path))))
+
+(deftest test-help-exits-zero
+  (let ((code nil)
+        (text nil))
+    (setf text (with-output-to-string (*standard-output*)
+                 (setf code (main '("--help")))))
+    (is-equal 0 code)
+    (is-in "usage: chip8" text)
+    (is-in "--steps" text)
+    (is-in "--timer-every" text)))
